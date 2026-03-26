@@ -3,13 +3,14 @@ import express from "express";
 import path from "path";
 import { fileURLToPath } from "url";
 
-import UserActivation from "../controllers/auth.controller.js";
-import ServicesFood from "../controllers/services.food.controller.js";
-import { verifyToken } from "../middlewares/Token/info.token.js";
+import UserActivation from "../config/controllers/auth.controller.js";
+import ServicesFood from "../config/controllers/services.food.controller.js";
+// import { verifyToken } from "../middlewares/Token/info.token.js";
 
 // Import multer component
 import { uploadSingleImage, handleMulterError } from "../config/multer.js";
-import ServicesCoffees from "../controllers/services.coffee_and_drink.controller.js";
+import ServicesCoffees from "../config/controllers/services.coffee_and_drink.controller.js";
+
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -59,9 +60,9 @@ router.post(
 );
 
 // Update and Delete (no image upload here)
-router.put('/drinks/update/:id',    ServicesCoffees.UpdatedCafeActivition);
+router.put('/drinks/update/:id', ServicesCoffees.UpdatedCafeActivition);
 router.delete('/drinks/delete/:id', ServicesCoffees.DeletedCafeActivition);
-router.delete('/drinks/delete',     ServicesCoffees.DeleteAllCafeActivition);
+router.delete('/drinks/delete', ServicesCoffees.DeleteAllCafeActivition);
 
 
 // Serve uploaded images statically

@@ -4,7 +4,7 @@ import path from "path";
 import cors from "cors";
 import { fileURLToPath } from "url";
 
-import connectDB from "./controllers/database/data.db.js";
+import connectDB from "./config/controllers/database/data.db.js";
 import UserRoute from "./Router/User.Route.js";
 
 const __filename = fileURLToPath(import.meta.url);
