@@ -80,7 +80,27 @@ const UserActivation = {
             res.status(500).json({ error: error.message });
         }
     },
-
+    updateUser: async (req, res) => {
+        try {
+            const { username, email, password } = req.body;
+            const updateData = {};
+            if (username) updateData.username = username;
+            if (email) updateData.email = email;
+            if (password) {
+                const salt = await bcrypt.genSalt(10);
+                updateData.password = await bcrypt.hash(password, salt);
+            }
+            const user = await User.findByIdAndUpdate(req.params.id, updateData, { new: true }).select('-password');
+            if (!user) return res.status(404).json({ message: "User not found" });
+            res.status(200).json({
+                message: "User updated successfully",
+                user
+            });
+        } catch (error) {
+            console.error('Update user error:', error);
+            res.status(500).json({ error: error.message });
+        }
+    },
     // Forgot Password, Reset Token, Reset Password functions remain the same
     // (They look mostly correct, only minor improvements below)
 
@@ -98,9 +118,6 @@ const UserActivation = {
             res.status(500).json({ error: error.message });
         }
     },
-
-    // =============== ADD THIS METHOD (for /auth/coffees) ===============
-
 };
 
 export default UserActivation;

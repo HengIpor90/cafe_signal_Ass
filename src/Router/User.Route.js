@@ -5,7 +5,7 @@ import { fileURLToPath } from "url";
 
 import UserActivation from "../config/controllers/auth.controller.js";
 import ServicesFood from "../config/controllers/services.food.controller.js";
-// import { verifyToken } from "../middlewares/Token/info.token.js";
+import { verifyToken } from "../middlewares/Token/info.token.js";
 
 // Import multer component
 import { uploadSingleImage, handleMulterError } from "../config/multer.js";
@@ -21,8 +21,11 @@ const router = express.Router();
 // User Routes
 // ======================
 router.get('/users', UserActivation.getUsers);
+
+
 router.post('/register', UserActivation.register);
 router.post('/login', UserActivation.login);
+router.put('/users/:id',  UserActivation.updateUser);
 
 router.post('/forgot-password', UserActivation.forgotPassword);
 router.get('/reset-password/:token', UserActivation.verifyResetToken);
@@ -43,13 +46,15 @@ router.post(
 );
 
 // Update and Delete (no image upload here)
-router.put('/foods/update/:id', ServicesFood.UpdatedFoodActivition);
-router.delete('/foods/delete/:id', ServicesFood.DeletedFoodActivition);
+router.put('/foods/update/:name', ServicesFood.UpdatedFoodActivition);
+router.delete('/foods/delete/:name', ServicesFood.DeletedFoodActivition);
 router.delete('/foods/delete', ServicesFood.DeleteAllFoodActivition);
 // ======================
 // Drinks Routes
 // ======================
 router.get('/drinks', ServicesCoffees.getCafeActivition);
+
+
 
 // Add new food with image upload + error handling
 router.post(
@@ -64,9 +69,5 @@ router.put('/drinks/update/:id', ServicesCoffees.UpdatedCafeActivition);
 router.delete('/drinks/delete/:id', ServicesCoffees.DeletedCafeActivition);
 router.delete('/drinks/delete', ServicesCoffees.DeleteAllCafeActivition);
 
-
-// Serve uploaded images statically
-const uploadDir = path.join(__dirname, '../uploads');
-router.use('/uploads', express.static(uploadDir));
 
 export default router;
